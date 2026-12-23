@@ -1,0 +1,29 @@
+.env
+.env.*
+!.env.example
+
+# Java
+target/
+*.class
+
+# React
+node_modules/
+dist/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Logs and secrets
+*.log
+*.pem
+*.key
+*.p12
+secrets/

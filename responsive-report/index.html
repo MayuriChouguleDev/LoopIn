@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoopIn • Responsive verification</title>
+<style>
+*{box-sizing:border-box}body{max-width:1440px;padding:clamp(14px,4vw,52px);margin:auto;background:#f8f7f2;color:#1a1922;font:16px/1.55 system-ui,sans-serif}
+h1{margin:10px 0;font-size:clamp(28px,5vw,60px);letter-spacing:-.055em;line-height:1.06}h2{letter-spacing:-.045em}p{max-width:82ch}header strong{color:#5735d8}label{display:grid;gap:6px;font-weight:600}
+select,button,a{font:inherit;min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:inherit;padding:8px 12px;border-radius:12px;border:1px solid #c9c6d4;background:white;cursor:pointer;max-width:100%}
+a{color:#5832c5}nav{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:24px 0}article{background:white;border-radius:24px;border:1px solid #e8e4dd;padding:16px;display:grid;justify-items:center}
+img{display:block;height:auto;max-width:100%;outline:1px solid #e9e8e1;border-radius:8px}
+table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px 6px;border-bottom:1px solid #dedbd6}td:last-child{color:#145230;font-weight:700}td button{font-weight:600}small{font-size:13px}footer{margin-top:28px}
+@media(max-width:620px){td,th{font-size:13px;padding:6px 2px}td button{padding:4px 6px}td:nth-child(3),th:nth-child(3){display:none}}
+</style>
+<header><strong>↻ LoopIn &nbsp; / &nbsp; QA &nbsp; • &nbsp; 23 December 2026</strong>
+<h1>Responsive verification</h1>
+<p>Ten viewport sizes in headless Microsoft Edge on Windows. The screenshots below come from the rebuilt Nginx container connected to the live local gateway and PostgreSQL. Select a screen and width to inspect the original image.</p></header>
+<nav><label>Viewport<select id="size"></select></label><label>Screen<select id="screen"></select></label><button id="prev">← Previous</button><button id="next">Next →</button><a id="raw">Open PNG</a></nav>
+<article><img id="shot" alt=""></article>
+<h2>Results by viewport</h2>
+<table><thead><tr><th>CSS pixels</th><th>Navigation</th><th>Widgets</th><th>Layout</th><th>Workflow</th></tr></thead><tbody></tbody></table>
+<h2>What was checked</h2>
+<p>Each run exercised two signed-in users, filtering and search, trip and request publication, joining and cancellation, recommendations, acceptance, live chat, history, completion, profile, demo activation and cancellation, theme switching and sign-out. The local QA owner temporarily received ADMIN access for vendor listing controls and admin statistics. Its original USER role was restored.</p>
+<p>Checks covered document and element overflow, heading and label text bounds, major sibling intersections, clipped containers, 44 × 44 CSS pixel controls and visibility of all navigation destinations. Short dialogs scroll internally. Screens marked “submit” show their lower controls. The 320px browser requested reduced motion.</p>
+<p>Registration, communities, notifications, vendor and admin views were inspected for layout at each width. The separate browser regression also exercised registration and photo upload. No listing was published by the viewport suite. Screenshots capture visible viewport sections, so a scrollable page may continue below the image.</p>
+<footer><small>These are browser viewport tests. Physical devices, OS keyboards, Safari and Firefox were outside this run.</small></footer>
+<script>
+const sizes=[[320,640],[375,812],[390,844],[430,932],[768,1024],[936,720],[1024,768],[1280,800],[1440,900],[1920,1080]]
+const screens={location:'Location',circles:'Circles',market:'Market',vendor:'Vendor dashboard',admin:'Admin dashboard',home:'Home feed',profile:'Profile',dark:'Profile • dark',login:'Login',registration:'Registration',recommendations:'For you',history:'History',chat:'Live chat',trip:'Trip composer','trip-submit':'Trip • submit',request:'Request composer','request-submit':'Request • submit',notifications:'Notifications',community:'Community circles',local:'Local listings','vendor-admin':'Vendor & admin',plan:'Subscription',expanded:'Expanded sidebar'}
+const el=id=>document.getElementById(id),size=el('size'),view=el('screen')
+for(const [id,text] of Object.entries(screens))view.add(new Option(text,id))
+for(const [w,h] of sizes){
+ const tablet=w>=768&&w<1200
+ size.add(new Option(w+' × '+h,w))
+ const row=document.querySelector('tbody').insertRow()
+ const button=document.createElement('button')
+ button.textContent=w+' × '+h
+ button.onclick=()=>{size.value=w;render();document.querySelector('nav').scrollIntoView()}
+ row.insertCell().append(button)
+ for(const value of [tablet?'Collapsible':w<768?'Bottom bar':'Full sidebar',w<1200?'Below feed':'Right rail','Pass','Pass'])row.insertCell().textContent=value
+}
+function render(){
+ const w=Number(size.value),tablet=w>=768&&w<1200
+ view.querySelector('[value=expanded]').disabled=!tablet
+ if(!tablet&&view.value==='expanded')view.value='home'
+ el('shot').src=el('raw').href=w+'-'+view.value+'.png'
+ el('shot').alt=screens[view.value]+' at '+w+' CSS pixels'
+}
+size.value='390';view.value='profile'
+size.onchange=view.onchange=render
+for(const [id,step] of [['prev',-1],['next',1]])el(id).onclick=()=>{size.selectedIndex=(size.selectedIndex+step+sizes.length)%sizes.length;render()}
+render()
+</script></html>

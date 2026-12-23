@@ -1,0 +1,4 @@
+CREATE SCHEMA IF NOT EXISTS trip_service;
+CREATE TABLE IF NOT EXISTS trip_service.trips (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), owner_id UUID NOT NULL, title TEXT NOT NULL, category TEXT NOT NULL, origin GEOGRAPHY(POINT,4326), destination GEOGRAPHY(POINT,4326), departure_at TIMESTAMPTZ NOT NULL, arrival_at TIMESTAMPTZ, capacity INTEGER NOT NULL CHECK (capacity > 0), accepted_count INTEGER NOT NULL DEFAULT 0 CHECK (accepted_count >= 0 AND accepted_count <= capacity), status TEXT NOT NULL DEFAULT 'OPEN', created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS trips_destination_gix ON trip_service.trips USING GIST(destination);
+CREATE INDEX IF NOT EXISTS trips_open_departure_idx ON trip_service.trips(status, departure_at);

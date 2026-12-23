@@ -1,0 +1,1 @@
+ALTER TABLE core.users ADD COLUMN IF NOT EXISTS avatar_png bytea;

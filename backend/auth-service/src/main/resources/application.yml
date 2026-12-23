@@ -1,0 +1,17 @@
+server:
+  port: ${SERVER_PORT:8081}
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://127.0.0.1:55432/loopin}
+    username: ${DATABASE_USER:loopin}
+    password: ${DATABASE_PASSWORD:change-me}
+  application:
+    name: auth-service
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+server.error.include-message: on_param
+spring.mvc.problemdetails.enabled: true

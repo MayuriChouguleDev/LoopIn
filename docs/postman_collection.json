@@ -1,0 +1,1356 @@
+{
+  "info": {
+    "name": "LoopIn Advanced | Local gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8080/api/v1"
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "circle",
+      "value": ""
+    },
+    {
+      "key": "circleId",
+      "value": ""
+    },
+    {
+      "key": "code",
+      "value": ""
+    },
+    {
+      "key": "file",
+      "value": ""
+    },
+    {
+      "key": "future",
+      "value": ""
+    },
+    {
+      "key": "listingId",
+      "value": ""
+    },
+    {
+      "key": "newPassword",
+      "value": ""
+    },
+    {
+      "key": "order",
+      "value": ""
+    },
+    {
+      "key": "post",
+      "value": ""
+    },
+    {
+      "key": "requestId",
+      "value": ""
+    },
+    {
+      "key": "sandbox",
+      "value": "http://127.0.0.1:5174/api/v1"
+    },
+    {
+      "key": "target",
+      "value": ""
+    },
+    {
+      "key": "tripId",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"displayName\": \"Demo\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": []
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if(pm.response.code < 300) pm.collectionVariables.set('accessToken',pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/refresh",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if(pm.response.code < 300) pm.collectionVariables.set('accessToken',pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/auth/me"
+      },
+      "event": []
+    },
+    {
+      "name": "Public circles",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/auth/circles"
+      },
+      "event": []
+    },
+    {
+      "name": "New circle",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/circles",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Baner weekenders\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if(pm.response.code < 300) pm.collectionVariables.set('circleId',pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Join circle",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/circles/{{circleId}}/join",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": []
+    },
+    {
+      "name": "Leave circle",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/circles/{{circleId}}/leave",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": []
+    },
+    {
+      "name": "Open trips",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/trips"
+      },
+      "event": []
+    },
+    {
+      "name": "Create trip",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/trips",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Baner coffee\",\n  \"category\": \"Food\",\n  \"area\": \"Baner\",\n  \"lat\": 18.56,\n  \"lon\": 73.79,\n  \"capacity\": 2,\n  \"departureAt\": \"{{future}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if(pm.response.code < 300) pm.collectionVariables.set('tripId',pm.response.json().id);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('future', new Date(Date.now()+7200000).toISOString());"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trip",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/trips/{{tripId}}"
+      },
+      "event": []
+    },
+    {
+      "name": "Join as second user",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/trips/{{tripId}}/join",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": []
+    },
+    {
+      "name": "Cancel as owner",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/trips/{{tripId}}/cancel",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": []
+    },
+    {
+      "name": "Open requests",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/requests"
+      },
+      "event": []
+    },
+    {
+      "name": "Create request",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/requests",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Coffee pickup\",\n  \"category\": \"Food\",\n  \"area\": \"Baner\",\n  \"lat\": 18.56,\n  \"lon\": 73.79,\n  \"budgetPaise\": 12050\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if(pm.response.code < 300) pm.collectionVariables.set('requestId',pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Request",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/requests/{{requestId}}"
+      },
+      "event": []
+    },
+    {
+      "name": "Accept as second user",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/requests/{{requestId}}/accept",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": []
+    },
+    {
+      "name": "Complete as owner",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/requests/{{requestId}}/complete",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": []
+    },
+    {
+      "name": "History",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/requests?history=true"
+      },
+      "event": []
+    },
+    {
+      "name": "Inbox and rewards",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/requests/inbox"
+      },
+      "event": []
+    },
+    {
+      "name": "Public listings",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/requests/listings"
+      },
+      "event": []
+    },
+    {
+      "name": "Vendor publish",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/requests/vendor/listings",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Banana bread\",\n  \"pricePaise\": 8000\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if(pm.response.code < 300) pm.collectionVariables.set('listingId',pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin dashboard",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/requests/admin/stats"
+      },
+      "event": []
+    },
+    {
+      "name": "Admin hide",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/requests/admin/listings/{{listingId}}/hide",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": []
+    },
+    {
+      "name": "Live matches",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/matches?lat=18.56&lon=73.79"
+      },
+      "event": []
+    },
+    {
+      "name": "Score supplied candidates",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/matches",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"category\": \"Food\",\n  \"candidates\": [\n    {\n      \"id\": \"{{$guid}}\",\n      \"name\": \"Coffee\",\n      \"distance_km\": 1,\n      \"timing_minutes\": 30,\n      \"destination_similarity\": 0.85,\n      \"reliability\": 0.9,\n      \"community_relevance\": 0.7,\n      \"category\": \"Food\"\n    }\n  ]\n}"
+        }
+      },
+      "event": []
+    },
+    {
+      "name": "auth/avatar",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/auth/avatar"
+      }
+    },
+    {
+      "name": "auth/plan",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/auth/plan"
+      }
+    },
+    {
+      "name": "auth/plan/demo",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/plan/demo"
+      }
+    },
+    {
+      "name": "auth/plan/cancel",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/plan/cancel"
+      }
+    },
+    {
+      "name": "trips?history=true",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/trips?history=true"
+      }
+    },
+    {
+      "name": "matches/health",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/matches/health"
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/logout",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": []
+    },
+    {
+      "name": "Account and recovery",
+      "item": [
+        {
+          "name": "POST auth/demo/user",
+          "request": {
+            "method": "POST",
+            "url": "{{sandbox}}/auth/demo/user",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(pm.response.code === 200) pm.collectionVariables.set('accessToken', pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST auth/demo/vendor",
+          "request": {
+            "method": "POST",
+            "url": "{{sandbox}}/auth/demo/vendor",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(pm.response.code === 200) pm.collectionVariables.set('accessToken', pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST auth/demo/admin",
+          "request": {
+            "method": "POST",
+            "url": "{{sandbox}}/auth/demo/admin",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(pm.response.code === 200) pm.collectionVariables.set('accessToken', pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST auth/profile",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/profile",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mira\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST auth/verify",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/verify"
+          }
+        },
+        {
+          "name": "POST auth/recovery",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/recovery",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailAddress\": \"{{email}}\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST auth/redeem",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/redeem",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"{{code}}\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST auth/redeem",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/redeem",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"{{code}}\",\n  \"password\": \"{{newPassword}}\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST auth/reports",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/reports",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target\": \"{{target}}\",\n  \"reason\": \"Review requested\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET auth/files",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/files"
+          }
+        },
+        {
+          "name": "POST auth/files",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/files",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET auth/files/{{file}}",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/files/{{file}}"
+          }
+        },
+        {
+          "name": "DELETE auth/files/{{file}}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base}}/auth/files/{{file}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Circles",
+      "item": [
+        {
+          "name": "GET auth/circles?lat=18.56&lon=73.79&km=5",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/circles?lat=18.56&lon=73.79&km=5"
+          }
+        },
+        {
+          "name": "POST auth/circles",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/circles",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"area\": \"Baner\",\n  \"lat\": 18.56,\n  \"lon\": 73.79,\n  \"name\": \"Office team\",\n  \"kind\": \"Corporate\",\n  \"restricted\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "POST auth/circles/{{circle}}/join",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/circles/{{circle}}/join"
+          }
+        },
+        {
+          "name": "POST auth/circles/{{circle}}/leave",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/circles/{{circle}}/leave"
+          }
+        },
+        {
+          "name": "POST auth/circles/{{circle}}/posts/{{post}}/hide",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/circles/{{circle}}/posts/{{post}}/hide"
+          }
+        },
+        {
+          "name": "POST auth/circles/{{circle}}/members/{{target}}/approve",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/circles/{{circle}}/members/{{target}}/approve"
+          }
+        },
+        {
+          "name": "POST auth/circles/{{circle}}/members/{{target}}/remove",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/circles/{{circle}}/members/{{target}}/remove"
+          }
+        },
+        {
+          "name": "POST auth/circles/{{circle}}/members/{{target}}/promote",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/circles/{{circle}}/members/{{target}}/promote"
+          }
+        },
+        {
+          "name": "POST auth/circles/{{circle}}/members/{{target}}/demote",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/circles/{{circle}}/members/{{target}}/demote"
+          }
+        },
+        {
+          "name": "GET auth/circles/{{circle}}/members",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/circles/{{circle}}/members"
+          }
+        },
+        {
+          "name": "GET auth/circles/{{circle}}/posts",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/circles/{{circle}}/posts"
+          }
+        },
+        {
+          "name": "GET auth/circles/{{circle}}/roster",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/circles/{{circle}}/roster"
+          }
+        },
+        {
+          "name": "POST auth/circles/{{circle}}/posts",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/circles/{{circle}}/posts",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"Welcome everyone\",\n  \"announcement\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "GET requests/board/{{circle}}",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/requests/board/{{circle}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trip pickups and reputation",
+      "item": [
+        {
+          "name": "POST requests",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"area\": \"Baner\",\n  \"lat\": 18.56,\n  \"lon\": 73.79,\n  \"title\": \"Apples\",\n  \"category\": \"Grocery\",\n  \"budgetPaise\": 12000,\n  \"tripId\": \"{{tripId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST requests/{{requestId}}/review",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/{{requestId}}/review",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stars\": 5,\n  \"body\": \"Great help\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST requests/{{requestId}}/block",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/{{requestId}}/block"
+          }
+        },
+        {
+          "name": "POST requests/{{requestId}}/unblock",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/{{requestId}}/unblock"
+          }
+        },
+        {
+          "name": "GET requests/{{requestId}}/messages",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/requests/{{requestId}}/messages"
+          }
+        },
+        {
+          "name": "GET requests/reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/requests/reviews"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vendor and market",
+      "item": [
+        {
+          "name": "GET auth/business",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/business"
+          }
+        },
+        {
+          "name": "POST auth/business",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/business",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"area\": \"Baner\",\n  \"lat\": 18.56,\n  \"lon\": 73.79,\n  \"name\": \"Bakery\",\n  \"radius\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "GET requests/vendor/analytics",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/requests/vendor/analytics"
+          }
+        },
+        {
+          "name": "POST requests/sell",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/sell",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"area\": \"Baner\",\n  \"lat\": 18.56,\n  \"lon\": 73.79,\n  \"title\": \"Bread\",\n  \"kind\": \"Sale\",\n  \"pricePaise\": 8000,\n  \"discount\": 0,\n  \"stock\": 4\n}"
+            }
+          }
+        },
+        {
+          "name": "POST requests/vendor/listings",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/vendor/listings",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"area\": \"Baner\",\n  \"lat\": 18.56,\n  \"lon\": 73.79,\n  \"title\": \"Bread\",\n  \"kind\": \"Deal\",\n  \"pricePaise\": 8000,\n  \"discount\": 0,\n  \"stock\": 4\n}"
+            }
+          }
+        },
+        {
+          "name": "GET requests/listings?lat=18.56&lon=73.79&km=5",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/requests/listings?lat=18.56&lon=73.79&km=5"
+          }
+        },
+        {
+          "name": "GET requests/listings?mine=true",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/requests/listings?mine=true"
+          }
+        },
+        {
+          "name": "POST requests/listings/{{listingId}}/stock",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/listings/{{listingId}}/stock",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"active\": true,\n  \"stock\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "POST requests/listings/{{listingId}}/order",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/listings/{{listingId}}/order"
+          }
+        },
+        {
+          "name": "GET requests/orders",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/requests/orders"
+          }
+        },
+        {
+          "name": "POST requests/orders/{{order}}/ready",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/orders/{{order}}/ready"
+          }
+        },
+        {
+          "name": "POST requests/orders/{{order}}/collect",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/orders/{{order}}/collect"
+          }
+        },
+        {
+          "name": "POST requests/orders/{{order}}/return",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/orders/{{order}}/return"
+          }
+        },
+        {
+          "name": "POST requests/orders/{{order}}/cancel",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/orders/{{order}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administration",
+      "item": [
+        {
+          "name": "GET matches/system",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/matches/system"
+          }
+        },
+        {
+          "name": "GET auth/admin/overview",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/admin/overview"
+          }
+        },
+        {
+          "name": "GET auth/admin/users",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/admin/users"
+          }
+        },
+        {
+          "name": "GET auth/admin/vendors",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/admin/vendors"
+          }
+        },
+        {
+          "name": "GET auth/admin/circles",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/admin/circles"
+          }
+        },
+        {
+          "name": "GET auth/admin/subscriptions",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/admin/subscriptions"
+          }
+        },
+        {
+          "name": "GET auth/admin/reports",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/admin/reports"
+          }
+        },
+        {
+          "name": "GET auth/admin/audit",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/auth/admin/audit"
+          }
+        },
+        {
+          "name": "POST auth/admin/{{target}}/suspend",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/admin/{{target}}/suspend"
+          }
+        },
+        {
+          "name": "POST auth/admin/{{target}}/restore",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/admin/{{target}}/restore"
+          }
+        },
+        {
+          "name": "POST auth/admin/{{target}}/promote",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/admin/{{target}}/promote"
+          }
+        },
+        {
+          "name": "POST auth/admin/{{target}}/demote",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/admin/{{target}}/demote"
+          }
+        },
+        {
+          "name": "POST auth/admin/{{target}}/approve",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/admin/{{target}}/approve"
+          }
+        },
+        {
+          "name": "POST auth/admin/{{target}}/reject",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/admin/{{target}}/reject"
+          }
+        },
+        {
+          "name": "POST auth/admin/{{target}}/archive",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/admin/{{target}}/archive"
+          }
+        },
+        {
+          "name": "POST auth/admin/{{target}}/reopen",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/admin/{{target}}/reopen"
+          }
+        },
+        {
+          "name": "POST auth/admin/{{target}}/resolve",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/admin/{{target}}/resolve"
+          }
+        },
+        {
+          "name": "POST auth/admin/{{target}}/expire",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/auth/admin/{{target}}/expire"
+          }
+        },
+        {
+          "name": "GET requests/admin/stats",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/requests/admin/stats"
+          }
+        },
+        {
+          "name": "GET requests/admin/activity",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/requests/admin/activity"
+          }
+        },
+        {
+          "name": "GET requests/admin/products",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/requests/admin/products"
+          }
+        },
+        {
+          "name": "GET requests/admin/orders",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/requests/admin/orders"
+          }
+        },
+        {
+          "name": "GET requests/admin/credits",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/requests/admin/credits"
+          }
+        },
+        {
+          "name": "GET requests/admin/audit",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/requests/admin/audit"
+          }
+        },
+        {
+          "name": "POST requests/admin/{{target}}/cancel",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/admin/{{target}}/cancel"
+          }
+        },
+        {
+          "name": "POST requests/admin/{{target}}/restore",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/admin/{{target}}/restore"
+          }
+        },
+        {
+          "name": "POST requests/admin/{{target}}/hide",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/admin/{{target}}/hide"
+          }
+        },
+        {
+          "name": "POST requests/admin/{{target}}/revoke",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/admin/{{target}}/revoke"
+          }
+        },
+        {
+          "name": "POST requests/admin/{{target}}/reinstate",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/requests/admin/{{target}}/reinstate"
+          }
+        },
+        {
+          "name": "GET trips/admin/activity",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/trips/admin/activity"
+          }
+        },
+        {
+          "name": "GET trips/admin/audit",
+          "request": {
+            "method": "GET",
+            "url": "{{base}}/trips/admin/audit"
+          }
+        },
+        {
+          "name": "POST trips/admin/{{target}}/cancel",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/trips/admin/{{target}}/cancel"
+          }
+        }
+      ]
+    }
+  ]
+}

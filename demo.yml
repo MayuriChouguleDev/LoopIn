@@ -1,0 +1,30 @@
+services:
+  postgres:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  rabbitmq:
+    ports: !reset []
+  migrate:
+    volumes: ["./infrastructure/demo.sql:/demo.sql:ro"]
+    entrypoint: ["/bin/sh","-ec","for f in /sql/*.sql /demo.sql; do psql -h postgres -v ON_ERROR_STOP=1 -f $$f; done"]
+  auth-service:
+    image: loopin-auth-service
+    environment:
+      SESSION_COOKIE: demo_session
+      DEMO_ONLY: "true"
+      RAZORPAY_ENABLED: "false"
+      RAZORPAY_KEY_ID: ""
+      RAZORPAY_KEY_SECRET: ""
+  marketplace-service:
+    image: loopin-marketplace-service
+  trip-service:
+    image: loopin-trip-service
+  matching:
+    image: loopin-matching
+  api-gateway:
+    image: loopin-api-gateway
+    ports: !reset []
+  frontend:
+    image: loopin-frontend
+    ports: !override ["127.0.0.1:5174:80"]

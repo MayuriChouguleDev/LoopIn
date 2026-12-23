@@ -1,0 +1,11 @@
+# Deployment assessment · 23 December 2026
+
+**Suitable for local demonstrations. Public deployment is blocked.** The supported startup path is start.py with current Docker Compose v2. It generates separate signing keys and waits for both stacks. Keep .env, .jwt.secret and .demo.secret private. Existing database credentials must match the volume. Keep ports 5173, 5174, 8080, 55432, 6379, 5672 and 15672 available. MinIO is optional and its original image remains unverified. PostgreSQL stores photos and small private text files.
+
+## Release gates
+
+1. Use separate environments, least-privilege database users, managed secrets, TLS, secure cookies, narrow origins and network policy. Do not expose demo role login or development ports publicly. Protect management interfaces. Enforce rate limits and revoke active sockets on account changes.
+2. Replace the simulated mailbox with a verified delivery provider. Configure retention, abuse controls, malware scanning, content privacy review and deletion procedures. Minimize personal content sent to tile providers. Follow the [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) or use a suitable hosted provider before scaling.
+3. Add reconciliation for remote trip reservations, queue failure drills, cross-instance chat distribution, backup restoration tests, metrics, alerting and schema rollback procedures. Back up both databases before upgrades. To roll back, stop both projects, restore compatible application images and validate schema compatibility before restarting. Never drop volumes as a troubleshooting step.
+4. Keep billing disabled. Exercise Razorpay TEST signature, capture, retry and duplicate-payment paths with test credentials before considering a separate billing release. No real money flows are enabled.
+5. Run hosted CI, multi-browser and physical-device accessibility checks, load and failure tests and a security review. Validate all management actions, pagination and privacy boundaries on a disposable dataset.

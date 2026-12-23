@@ -1,0 +1,12 @@
+server:
+  port: ${SERVER_PORT:8083}
+spring:
+  application.name: trip-service
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://127.0.0.1:55432/loopin}
+    username: ${DATABASE_USER:loopin}
+    password: ${DATABASE_PASSWORD:change-me}
+management.endpoints.web.exposure.include: health,info,prometheus
+
+server.error.include-message: on_param
+spring.mvc.problemdetails.enabled: true

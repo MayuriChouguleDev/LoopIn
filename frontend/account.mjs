@@ -1,0 +1,61 @@
+import { chromium, expect } from "@playwright/test";
+import { randomUUID } from "node:crypto";
+import { execFileSync } from "node:child_process";
+
+const browser = await chromium.launch(process.env.CI ? {} : {channel:"msedge"});
+try {
+  const page = await browser.newPage({viewport:{width:375,height:812}});
+  page.on("dialog", dialog => dialog.accept());
+  const click = name => page.getByRole("button",{name,exact:true}).click();
+  const email = "qa-"+randomUUID()+"@example.invalid";
+  const password = randomUUID();
+  const fill = async pass => {
+    await page.locator(".composer [name=email]").fill(email);
+    await page.locator(".composer [name=password]").fill(pass);
+  };
+  await page.goto("http://127.0.0.1:5173/");
+  await page.getByText("New here?",{exact:false}).click();
+  await page.getByLabel("Display name").fill("Mailbox QA");
+  await fill(randomUUID());
+  const registration = page.waitForResponse(r=>r.url().endsWith("/auth/register"));
+  await click("Create account");
+  const {id} = await (await registration).json();
+  expect(id).toMatch(/^[0-9a-f-]{36}$/);
+  const mailbox = purpose => execFileSync("docker",["compose","exec","-T","auth-service","cat","/tmp/loopin-mail-"+id+"-"+purpose],{encoding:"utf8"}).trim();
+  await click("Profile");
+  await page.getByText("Private files",{exact:true}).click();
+  await page.getByLabel("Select private text file").setInputFiles({name:"note.txt",mimeType:"text/plain",buffer:Buffer.from("Test note")});
+  await click("Save private file");
+  const download = page.waitForEvent("download");
+  await click("Download");
+  expect(await (await download).failure()).toBeNull();
+  await click("Remove");
+  await expect(page.getByRole("button",{name:"Download"})).toHaveCount(0);
+  console.log("Private note upload, download and removal passed");
+  await page.getByText("Edit profile",{exact:true}).click();
+  await click("Send verification code");
+  await expect(page.getByText(/Request accepted. Check/)).toBeVisible();
+  await page.getByPlaceholder("Verification code").fill(mailbox("verify"));
+  await click("Verify email");
+  await expect(page.getByText("Open in Pune")).toBeVisible({timeout:15000});
+  await click("Profile");
+  await page.getByText("Edit profile",{exact:true}).click();
+  await expect(page.getByText("Email verified")).toBeVisible();
+  await click("Log out");
+  await page.locator("summary").filter({hasText:"Forgot password"}).click();
+  await page.getByLabel("Account email").fill(email);
+  await click("Send reset code");
+  await expect(page.getByText(/Request accepted. Check/)).toBeVisible();
+  await page.getByLabel("Reset code",{exact:true}).fill(mailbox("reset"));
+  await page.getByLabel("New password").fill(password);
+  await click("Reset password");
+  await expect(page.getByText("Saved",{exact:true})).toBeVisible();
+  await fill(password);
+  await click("Sign in");
+  await expect(page.getByText("Open in Pune")).toBeVisible();
+  await click("Profile");
+  await click("Log out");
+  console.log("Simulated email verification, password recovery and new login passed");
+} finally {
+  await browser.close();
+}

@@ -1,0 +1,26 @@
+name: loopin-ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.14'}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - run: for module in backend/*/pom.xml; do mvn -B -ntp -f "$module" verify || exit 1; done
+      - run: npm ci && npm test && npm run build && npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: pip install -r requirements.txt && python -m pytest -q
+        working-directory: matching-service
+      - run: python start.py
+      - run: python smoke.py && python portfolio.py && python roles.py && python management_checks.py && python advanced_checks.py
+      - run: node frontend/browser.mjs && node frontend/account.mjs && node frontend/advanced.mjs
+      - if: always()
+        run: docker compose --profile app ps -a

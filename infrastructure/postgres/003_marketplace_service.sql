@@ -1,0 +1,4 @@
+CREATE SCHEMA IF NOT EXISTS marketplace_service;
+CREATE TABLE IF NOT EXISTS marketplace_service.requests (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), requester_id UUID NOT NULL, title TEXT NOT NULL, category TEXT NOT NULL, budget_paise BIGINT CHECK (budget_paise >= 0), deadline_at TIMESTAMPTZ, pickup_area GEOGRAPHY(POINT,4326), status TEXT NOT NULL DEFAULT 'OPEN', exclusive BOOLEAN NOT NULL DEFAULT true, accepted_by UUID, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS marketplace_service.request_events (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), request_id UUID NOT NULL REFERENCES marketplace_service.requests(id), event_type TEXT NOT NULL, actor_id UUID NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS requests_open_category_idx ON marketplace_service.requests(status, category);

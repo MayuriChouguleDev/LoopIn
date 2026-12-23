@@ -1,0 +1,212 @@
+@media (max-width: 479px) {
+  .toolbar .filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    flex-basis: 100%;
+  }
+  .toolbar > button.create-button {
+    width: 100%;
+  }
+  .welcome .hero h1 {
+    font-size: clamp(1.7rem, 7.6vw, 2.25rem);
+  }
+  .hero {
+    margin-bottom: 18px;
+  }
+  .feed-heading {
+    margin-top: 18px;
+  }
+}
+@media (min-width: 420px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filters {
+    flex-basis: auto;
+  }
+  .toolbar > .create-button {
+    flex: 0 0 auto;
+  }
+}
+@media (min-width: 600px) {
+  .right-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .activity-card {
+    display: flex;
+    align-items: start;
+    gap: 16px;
+  }
+  .activity-body {
+    flex: 1;
+  }
+  .card-icon {
+    position: static;
+    flex: none;
+    width: 48px;
+    border-radius: 16px;
+  }
+  .pill {
+    padding: 0;
+    min-height: auto;
+  }
+  .welcome {
+    padding-inline: max(24px, calc((100% - 460px) / 2));
+  }
+}
+@media (min-width: 768px) {
+  html {
+    scroll-padding-bottom: 16px;
+  }
+  .app {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 0;
+  }
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    max-height: 100dvh;
+    height: 100dvh;
+    overflow: auto;
+    gap: 24px;
+    width: 76px;
+    padding: 16px 12px;
+    border-right: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .sidebar nav {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nav-item {
+    flex-direction: row;
+    gap: 12px;
+    padding: 12px;
+    font-size: 0.94rem;
+  }
+  .sidebar-bottom {
+    margin-top: auto;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .rail-toggle {
+    align-self: start;
+  }
+  .sidebar.expanded {
+    width: 202px;
+  }
+  .sidebar.expanded button {
+    justify-content: start;
+  }
+  .mobile-nav,
+  .mobile-brand {
+    display: none;
+  }
+  .topbar {
+    min-height: 80px;
+  }
+  .main {
+    container-type: inline-size;
+    height: auto;
+    overflow: visible;
+  }
+  .content {
+    gap: 32px;
+  }
+  .hero-sticker {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    flex: none;
+    width: 78px;
+    aspect-ratio: 1;
+    margin-right: 6px;
+    transform: rotate(8deg);
+    font-size: 2rem;
+    line-height: 1.05;
+    background: var(--lime);
+    color: #191919;
+    border-radius: 22px 22px 22px 4px;
+  }
+  .hero-sticker small {
+    font-size: 0.59rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    font-weight: 800;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 4.6vw, 3.3rem);
+  }
+  .welcome {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 5vw;
+    padding: 60px max(30px, calc((100% - 1080px) / 2));
+    align-items: center;
+  }
+  .welcome .hero {
+    margin: 48px 0 28px;
+  }
+  .welcome .composer {
+    padding: clamp(22px, 3vw, 36px);
+    gap: 18px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .sidebar:not(.expanded)
+    :is(.brand, .tagline, .nav-item span, .profile-mini span:last-child) {
+    display: none;
+  }
+}
+@media (min-width: 1200px) {
+  .rail-toggle {
+    display: none;
+  }
+  .app .sidebar {
+    width: clamp(212px, 17vw, 264px);
+    padding: 34px 20px;
+  }
+  .sidebar button {
+    justify-content: flex-start;
+  }
+  .tagline {
+    padding: 12px;
+  }
+}
+@container (min-width:970px) {
+  .content {
+    grid-template-columns: minmax(0, 1fr) clamp(270px, 25cqi, 328px);
+    gap: clamp(24px, 3cqi, 48px);
+  }
+  .right-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (min-width:1100px) {
+  .profile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .identity,
+  .profile > .outline-button {
+    grid-column: 1/-1;
+  }
+}
+@media (hover: hover) {
+  button:hover {
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

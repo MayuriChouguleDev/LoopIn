@@ -1,0 +1,20 @@
+server:
+  port: ${SERVER_PORT:8084}
+spring:
+  application.name: marketplace-service
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://127.0.0.1:55432/loopin}
+    username: ${DATABASE_USER:loopin}
+    password: ${DATABASE_PASSWORD:change-me}
+management.endpoints.web.exposure.include: health,info,prometheus
+
+server.error.include-message: on_param
+spring.mvc.problemdetails.enabled: true
+
+spring.rabbitmq.host: ${RABBITMQ_HOST:127.0.0.1}
+spring.rabbitmq.username: ${RABBITMQ_USER:loopin}
+spring.rabbitmq.password: ${RABBITMQ_PASSWORD:change-me}
+spring.rabbitmq.publisher-confirm-type: correlated
+spring.rabbitmq.listener.simple.retry.enabled: true
+spring.rabbitmq.listener.simple.retry.max-attempts: 3
+spring.rabbitmq.listener.simple.default-requeue-rejected: false

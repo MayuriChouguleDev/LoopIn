@@ -1,0 +1,157 @@
+.choices,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.action {
+  background: var(--lilac);
+  color: var(--accent);
+  padding: 9px 14px;
+}
+.modules {
+  margin-bottom: 16px;
+}
+.modules button {
+  flex: 1 1 auto;
+}
+.stack,
+.explore,
+.sub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.stack details > summary,
+.profile summary,
+.activity-body summary {
+  cursor: pointer;
+  line-height: 1.45;
+  padding-block: 11px;
+  font-size: 0.91rem;
+  font-weight: 700;
+}
+.stack details[open] > *,
+.box details[open] > * {
+  margin-block: 6px;
+}
+.sub {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--paper);
+}
+.sub p {
+  white-space: pre-wrap;
+}
+.check input {
+  width: 44px;
+  height: 44px;
+  accent-color: var(--accent);
+  margin: 0;
+}
+.stack table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+}
+.stack th,
+.stack td {
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding: 6px;
+  overflow-wrap: anywhere;
+}
+.stack th {
+  width: 37%;
+}
+.metrics {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 116px), 1fr));
+}
+.metrics > div {
+  padding: 15px;
+  border-radius: 18px;
+  background: var(--lilac);
+  font-size: 0.83rem;
+}
+.explore {
+  padding: 18px;
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 20px;
+}
+.explore button {
+  flex: 1 1 auto;
+}
+.explore a {
+  color: var(--accent);
+  padding-block: 12px;
+}
+.location {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.location summary b {
+  color: var(--accent);
+  margin-inline-start: 6px;
+}
+.map {
+  min-height: 290px;
+  height: min(48dvh, 450px);
+  border-radius: 18px;
+  isolation: isolate;
+  z-index: 0;
+}
+.map .leaflet-control-zoom a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+}
+.map .leaflet-control-attribution {
+  max-width: 100%;
+  font-size: 11px;
+  white-space: normal;
+}
+.shimmer {
+  padding: 25px;
+  border-radius: 18px;
+  background: linear-gradient(
+    110deg,
+    var(--surface) 10%,
+    var(--lilac),
+    var(--surface) 80%
+  );
+  background-size: 200% 100%;
+  animation: pulse 2s ease infinite;
+}
+@keyframes pulse {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}
+@media (max-width: 479px) {
+  .toolbar .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .toolbar .filter {
+    padding-inline: 4px;
+    font-size: 0.78rem;
+  }
+  .modules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .modules button {
+    padding-inline: 6px;
+  }
+}
